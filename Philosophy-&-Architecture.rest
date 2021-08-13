@@ -1,0 +1,61 @@
+##############################################################
+Abstract Information Management and Authority Service (aimaas)
+##############################################################
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Contents:
+
+**********
+Philosophy
+**********
+
+Are you familiar with `PIM <https://en.wikipedia.org/wiki/Product_information_management>`_ systems
+for eCommerce? They are central hubs for product information and related media. They can be the
+primary authority for this information or an intermediary between systems providing the data (e.g. a
+company's internal system) and system consuming the data (e.g. a webshop on the internet).
+
+With *aimaas* we want pick up this solution and transform it into an abstract and general-purpose
+solution.With such an abstract foundation we want to cover as many simple use cases as possible so
+that we only need to create additional modules for highly specialized use cases.
+
+*aimaas* wants to allow users to define their own object types with different attributes and value
+types such that every change is traceable and reviewable. In addition we want it to make easy to
+access *aimaas* via an API.
+
+************
+Architecture
+************
+
+Data model
+==========
+
+.. image:: http://www.plantuml.com/plantuml/svg/ZO-nJiGm38RtFaLcf7i4xWwf32mC730X8SEPmrBYjgc3L27U7TTrXWg6TcXYE___VpwE0bbAYas2FfpUFp51-6w2VdGErtlzMy6GS2xlzRJ66CjbRfpqR7vCVSj2CgtKT-q6jJKi-LLLLxlTta7SzqOaqriHt6GjKs-D5WJ2enRkyWonL0Sqqfhcu3Q1ckL3dTRunVvBRSpV_DHxZTZY1p49TMnHwyNgNlya_GtAE1JAQBi-r7l7pdwmDuLfM6YUxEPqa3g-lB2z91m3iMCSbFU8V2uf_W80
+   :alt: Data model
+   :width: 40%
+   :align: center
+
+Following the typical EAV model *aimaas* extends the structure to include multiple schemas allowing
+entities to have different attribute sets. Similar to database tables the schema defines whether
+attributes are required or have unique values.
+
+**To be continued**
+
+Server - Client
+===============
+
+*aimaas* is considered a place where humans and machines exchange data. Therefore, we choose a
+server - client architecture:
+
+.. image:: http://www.plantuml.com/plantuml/svg/DOz1hiCW34JtFeMLFNT8_kfdLwdg0Po4jbO0Ls1KvVPrYDZ1cyUC68jIrXe3b9tJXp95f5Kbt_K87lyb1Fa2RAIqKF4uJ1o92awt6HTQTv-s0UrE3ODFodhWy9ZncIMfnRW6Djoioj3AJIW-NyWE7KvL9PAo9FoJwyKY2d0ww3A_tkhEZiheN9yqesSTZJPhN_e1
+   :alt: Server - Clients
+   :width: 40%
+   :align: center
+
+Requirements
+------------
+
+#. The backend must provide a API (CRUD).
+#. The API must allow filtering.
+
+**To be continued**
