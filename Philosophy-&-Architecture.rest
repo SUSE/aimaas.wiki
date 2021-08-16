@@ -2,10 +2,6 @@
 Abstract Information Management and Authority Service (aimaas)
 ##############################################################
 
-.. toctree::
-   :maxdepth: 1
-   :caption: Contents:
-
 **********
 Philosophy
 **********
@@ -30,16 +26,20 @@ Architecture
 Data model
 ==========
 
-.. image:: http://www.plantuml.com/plantuml/svg/ZO-nJiGm38RtFaLcf7i4xWwf32mC730X8SEPmrBYjgc3L27U7TTrXWg6TcXYE___VpwE0bbAYas2FfpUFp51-6w2VdGErtlzMy6GS2xlzRJ66CjbRfpqR7vCVSj2CgtKT-q6jJKi-LLLLxlTta7SzqOaqriHt6GjKs-D5WJ2enRkyWonL0Sqqfhcu3Q1ckL3dTRunVvBRSpV_DHxZTZY1p49TMnHwyNgNlya_GtAE1JAQBi-r7l7pdwmDuLfM6YUxEPqa3g-lB2z91m3iMCSbFU8V2uf_W80
+.. image:: http://www.plantuml.com/plantuml/svg/hLF1Zfj03Btp5IDExQ4_WDHsLqqElUoXIVUq4dB0ouxA36J6apIg-FTEx3AG1gMAL0umsC_FZsVpu0aS1TDcMG_L3sXGvUkVXBR6MgqVdtC5Nc4yg5-PYfU1NcsgDpGW0RvqhJv-YlSKi63m77gApnJqRMZEmKrySd384kKZaTExGBZ2LsqrwSxE-3qtBBdDsFthAgLXB1R4H3O7ETm7xP01tyPpx8AMD9q-9romUXzO_7Sv7Q2DTp2TRLuiepLwfUqVLL8vPCDauALRQsvmvHPBkyUjVnWnN7jvTqywzHnS0O7QnfU_c9_PYebLl1CvutVUEnUnDsQP_DhCVEkWGjZfDhBdCr-_l85jbh_nFyghk4jTxawy4XwTUdVsJ7KkmjxFrkkWyJW1DxU1fKCVMk8n4b3m2Jp7aYyhXq2ojLjjq1EOVfuNEh-SJzu-uN7chyZedNHtsZRyYXuj0UdEljZkLOgdUIpyeKKnxUE7SH-NWPFNWasWB9F1B7Envg8O1yafmO-fI-9BPjcGvNB9tHBsWBOEflqD
    :alt: Data model
    :width: 40%
    :align: center
 
-Following the typical EAV model *aimaas* extends the structure to include multiple schemas allowing
-entities to have different attribute sets. Similar to database tables the schema defines whether
-attributes are required or have unique values.
+Requirements
+------------
 
-**To be continued**
+#. Starting from a typical **EAV** model *aimaas* must extend the structure to include multiple
+   schemas allowing entities to have different attribute sets.
+#. Similar to database tables the schema must define whether attributes are required or have unique
+   values.
+#. In addition *aimaas* must keep track of changes and offer the possibility to review changes
+   before they are written to the target.
 
 Server - Client
 ===============
@@ -52,10 +52,68 @@ server - client architecture:
    :width: 40%
    :align: center
 
+Backend
+-------
+
+The backend of *aimaas* is the generic service holding data. It's primary purpose is to provide
+access to data for other systems as well as humans.
+
 Requirements
-------------
+^^^^^^^^^^^^
 
-#. The backend must provide a API (CRUD).
-#. The API must allow filtering.
+#. The backend must be written in Python.
+#. The backend should be implemented with a major framework (e.g. Django, Fast API, Flask).
+#. The backend must provide an API (CRUD).
+#. The API must dynamically adapt to changes to schemas and allow filtering.
+#. The API must provide a dynamically created documentation, which reflects the schema-dependent
+   fields and filters.
+#. The API must support authentication and authorization.
+#. The backend should not render HTML templates except for the frontend client.
 
-**To be continued**
+Frontend
+--------
+
+The frontend is the primary interface for interaction with humans. It is a client for the API
+provided by the backend.
+
+Requirements
+^^^^^^^^^^^^
+
+#. The frontend must be a web application written in HTML, CSS and Javascript.
+#. The frontend should be implemented with a major framework (e.g. Vue.js, Angular, React).
+#. The frontend must contain a generic mode, which allows:
+
+   #. Switching between schemas.
+   #. Showing a list of entities (with primary attributes) and single entities (with all attributes).
+   #. Editing entities and schemas.
+   #. Approving/Rejecting changes.
+
+#. The frontend must allow to be extended with usecase-specific modes (e.g. showing a table with
+   product LCM dates and a graph of module dependencies).
+#. The frontend should be designed with the `SUSE Product Brand <https://suse.eosdesignsystem.com/>`_.
+
+*********
+Use Cases
+*********
+
+Despite it's abstract and generic nature, there are already use cases for which *aimaas* will be
+needed.
+
+Product information
+===================
+
+* Generic data: Name, Type, CPE, LCM Status, ...
+* LCM dates: First release, End of Life, ...
+
+Product module relations
+========================
+
+The relations (not only dependencies) between products and available modules or extensions are
+important during automated testing of modularized products. Besides the most important relation
+(module X requires module Y), other relation information (e.g. module X cannot be installed together
+with module Z) is also very important:
+
+.. image:: https://quickchart.io/graphviz?format=svg&graph=digraph {layout=circo;basep [label="Base Product", shape=diamond];basem [label="Base Module"];reqm [label="Required Module"];m1 [label="Module X"];m2 [label="Module Y"];m3 [label="Module Z"];basep -> basem [label="requires"];reqm -> basem [label="requires"];basep -> reqm [label="requires"];m1 -> basem[label="requires"];m1 -> m2[label="requires"];m2 -> basem[label="requires"];m3 -> basem[label="requires"];m1 -> m3 [label="conflicts",color="red"];m3 -> m1 [label="conflicts",color="red"];}
+   :alt: Example: Product module relations
+   :width: 40%
+   :align: center
