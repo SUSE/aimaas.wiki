@@ -12,7 +12,7 @@ primary authority for this information or an intermediary between systems provid
 company's internal system) and system consuming the data (e.g. a webshop on the internet).
 
 With *aimaas* we want pick up this solution and transform it into an abstract and general-purpose
-solution.With such an abstract foundation we want to cover as many simple use cases as possible so
+solution. With such an abstract foundation we want to cover as many simple use cases as possible so
 that we only need to create additional modules for highly specialized use cases.
 
 *aimaas* wants to allow users to define their own object types with different attributes and value
@@ -26,20 +26,28 @@ Architecture
 Data model
 ==========
 
-.. image:: http://www.plantuml.com/plantuml/svg/hLF1Zfj03Btp5IDExQ4_WDHsLqqElUoXIVUq4dB0ouxA36J6apIg-FTEx3AG1gMAL0umsC_FZsVpu0aS1TDcMG_L3sXGvUkVXBR6MgqVdtC5Nc4yg5-PYfU1NcsgDpGW0RvqhJv-YlSKi63m77gApnJqRMZEmKrySd384kKZaTExGBZ2LsqrwSxE-3qtBBdDsFthAgLXB1R4H3O7ETm7xP01tyPpx8AMD9q-9romUXzO_7Sv7Q2DTp2TRLuiepLwfUqVLL8vPCDauALRQsvmvHPBkyUjVnWnN7jvTqywzHnS0O7QnfU_c9_PYebLl1CvutVUEnUnDsQP_DhCVEkWGjZfDhBdCr-_l85jbh_nFyghk4jTxawy4XwTUdVsJ7KkmjxFrkkWyJW1DxU1fKCVMk8n4b3m2Jp7aYyhXq2ojLjjq1EOVfuNEh-SJzu-uN7chyZedNHtsZRyYXuj0UdEljZkLOgdUIpyeKKnxUE7SH-NWPFNWasWB9F1B7Envg8O1yafmO-fI-9BPjcGvNB9tHBsWBOEflqD
+.. image:: http://www.plantuml.com/plantuml/png/hLEnZjim3Dtz5OAdTkWF66Zl3as6BZSqwKq768pDymcrP4UYaWP5_hqA5SbAOwG8K0-sH3wzHptIZvR0a5DzCKBp4peKvV8NeMwn5SkdbrA05UWNudSX_ADW5Alc7HM403-o5P-_-7SAQ51u2ZtxRmhQtdMduCf_ENWi4kKJaP4RHxZ0DwaboK5d_9O5QvQ9wjyMAGtnS41CP3d8uDP9Wmpu7jTU1JL9EZmadDDowxZu7s6rWzw_GGswUzMCbcY5rEUg7ivNEHR9m4ktbYnmvHQNTezR_p3YUEtbtPfq63cu00Anzfk_c5_OYearU1VAYVUyioziBuio-RMPvTf0Wx2HlMSlCr-_leFkvk_u7yjhMAMjDmSU2Oj6V3Xv9WRZOH-pyTf9t4_0rMrWRT2wdhYD1EHi0kTOidLZ42XCxLegj0HgpFDHTnwGp7t6VJGurJ6Q86-axdYB5ZK1oK6_wk6D3sSDcVb5gseQo4zn8EU1cTcCJQ2Y29sPv-AQgofsabC17rENn9VCF2BpnsFkHc6Fg5kd-Zy0
    :alt: Data model
    :width: 40%
    :align: center
+
+The ``Value`` table in the diagram represents a set of tables; one for each data type (e.g.
+integers, floats, foreign key, ...)
 
 Requirements
 ------------
 
 #. Starting from a typical **EAV** model *aimaas* must extend the structure to include multiple
    schemas allowing entities to have different attribute sets.
-#. Similar to database tables the schema must define whether attributes are required or have unique
-   values.
+#. Similar to database tables the schema must define ...
+
+   #. whether attributes are required.
+   #. whether attributes have unique values.
+
 #. In addition *aimaas* must keep track of changes and offer the possibility to review changes
    before they are written to the target.
+
+   #. Changes to fields of ``Entity``, ``Value`` and ``AttributeDefinition`` must be tracked.
 
 Server - Client
 ===============
@@ -67,8 +75,34 @@ Requirements
 #. The API must dynamically adapt to changes to schemas and allow filtering.
 #. The API must provide a dynamically created documentation, which reflects the schema-dependent
    fields and filters.
-#. The API must support authentication and authorization.
 #. The backend should not render HTML templates except for the frontend client.
+#. Entities must not be deleted from the database. They must be marked as deleted instead.
+
+Authentication & Authorization
+------------------------------
+
+*aimaas* needs to authenticate users and manage permissions.
+
+Requirements
+^^^^^^^^^^^^
+
+#. The backend must ensure authentication.
+#. The backend must enforce permissions.
+
+   #. Permissions must be pre-defined for entities and schemas.
+   #. Permissions must be additive/hereditary, e.g.
+
+      * a user can have permission to add/update entities for schema X, but only permission to
+        update a specific entity for schema Y.
+      * A permission granted on the schema cannot be revoked on the entity level.
+      * A permission granted to a group cannot be revoked for a member of this group.
+
+   #. It must be possible to create and delete groups.
+   #. It must be possible to add users to and remove users from groups.
+   #. It must be possible to add groups to and remove groups from groups.
+   #. It must be possible to grant permissions to and remove permissions from users and groups.
+   #. Users without permission to change/update an entity may request a change, but not review
+      (i.e. accept/reject) it.
 
 Frontend
 --------
@@ -87,6 +121,8 @@ Requirements
    #. Showing a list of entities (with primary attributes) and single entities (with all attributes).
    #. Editing entities and schemas.
    #. Approving/Rejecting changes.
+   #. Granting/Revoking of permissions.
+   #. Managing of groups (i.e. create, delete, add user, add subgroup...).
 
 #. The frontend must allow to be extended with usecase-specific modes (e.g. showing a table with
    product LCM dates and a graph of module dependencies).
