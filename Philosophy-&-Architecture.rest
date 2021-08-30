@@ -39,13 +39,22 @@ Architecture
 Data model
 ==========
 
-.. image:: http://www.plantuml.com/plantuml/png/hLEnZjim3Dtz5OAdTkWF66Zl3as6BZSqwKq768pDymcrP4UYaWP5_hqA5SbAOwG8K0-sH3wzHptIZvR0a5DzCKBp4peKvV8NeMwn5SkdbrA05UWNudSX_ADW5Alc7HM403-o5P-_-7SAQ51u2ZtxRmhQtdMduCf_ENWi4kKJaP4RHxZ0DwaboK5d_9O5QvQ9wjyMAGtnS41CP3d8uDP9Wmpu7jTU1JL9EZmadDDowxZu7s6rWzw_GGswUzMCbcY5rEUg7ivNEHR9m4ktbYnmvHQNTezR_p3YUEtbtPfq63cu00Anzfk_c5_OYearU1VAYVUyioziBuio-RMPvTf0Wx2HlMSlCr-_leFkvk_u7yjhMAMjDmSU2Oj6V3Xv9WRZOH-pyTf9t4_0rMrWRT2wdhYD1EHi0kTOidLZ42XCxLegj0HgpFDHTnwGp7t6VJGurJ6Q86-axdYB5ZK1oK6_wk6D3sSDcVb5gseQo4zn8EU1cTcCJQ2Y29sPv-AQgofsabC17rENn9VCF2BpnsFkHc6Fg5kd-Zy0
+.. image:: http://www.plantuml.com/plantuml/svg/hLEnZjim3Dtz5OAdTkWF66Zl3as6BZSqwKq768pDymcrP4UYaWP5_hqA5SbAOwG8K0-sH3wzHptIZvR0a5DzCKBp4peKvV8NeMwn5SkdbrA05UWNudSX_ADW5Alc7HM403-o5P-_-7SAQ51u2ZtxRmhQtdMduCf_ENWi4kKJaP4RHxZ0DwaboK5d_9O5QvQ9wjyMAGtnS41CP3d8uDP9Wmpu7jTU1JL9EZmadDDowxZu7s6rWzw_GGswUzMCbcY5rEUg7ivNEHR9m4ktbYnmvHQNTezR_p3YUEtbtPfq63cu00Anzfk_c5_OYearU1VAYVUyioziBuio-RMPvTf0Wx2HlMSlCr-_leFkvk_u7yjhMAMjDmSU2Oj6V3Xv9WRZOH-pyTf9t4_0rMrWRT2wdhYD1EHi0kTOidLZ42XCxLegj0HgpFDHTnwGp7t6VJGurJ6Q86-axdYB5ZK1oK6_wk6D3sSDcVb5gseQo4zn8EU1cTcCJQ2Y29sPv-AQgofsabC17rENn9VCF2BpnsFkHc6Fg5kd-Zy0
    :alt: Data model
    :width: 40%
    :align: center
 
 The ``Value`` table in the diagram represents a set of tables; one for each data type (e.g.
 integers, floats, foreign key, ...)
+
+In a typical CRUD approach the ``update`` operation writes changes directly to the target database
+table and field. In *aimaas* we want to be able to deviate from thus approach and review changed
+data before it is actually written to its destination:
+
+.. image:: http://www.plantuml.com/plantuml/svg/xLInZXCn4Etz5QCh8uXqAQz05r4WEdG86cXcrvCzWsCVzZW7VyzeueGT9H9i1GLRt8rUdZtlpRpT-yfOkEsZUmoUO9Sp3_cxSpXoBd3peLA1snl02atAMuDlplZ6KUB0Fs3xxgtpo3XW9NZzY6cY-WluYB6HSrF9xGaUw13e6NQ4t0g13nM7IDw1F9zUlkhzG1xf6Gx8D8Eq0c59mpjutuPzO1XxFtD620h8V-6VDCaPyK6GH04obp0quHvKtuojWa_Sa82nJCJ0ejJmLCuTRCUlAJ-BYUdugoSZeqFMZQBhzTePunjZOWPfTJR-GDyQLORZzAyRjrRU45kQuWff9LIhrR2iuuq886ubmMebWrojT81_Q5qpuvrJwrSJGUdV2yJ_HUVebovwYVKhthVZI4yCkOY8BpJoadMMOwGArHPP9PZ3dQrWhyzjXGoOF4p4DjylFgUm0rHLvArZUoL6xkgx44KlTtMEtcok-d9SxE4toREJ_liPmiZzhRRpMl0XeLZfT4VH_VSx5cIKab_qKRgNFsqVVm80
+   :alt: Review process
+   :width: 40%
+   :align: center
 
 Requirements
 ------------
@@ -57,10 +66,23 @@ Requirements
    #. whether attributes are required.
    #. whether attributes have unique values.
 
-#. In addition *aimaas* must keep track of changes and offer the possibility to review changes
-   before they are written to the target.
+#. *aimaas* must keep track of changes.
 
    #. Changes to fields of ``Entity``, ``Value`` and ``AttributeDefinition`` must be tracked.
+
+#. *aimaas* must offer the possibility to review changes before they are written to the target.
+
+   #. It must be possible to enable the review feature on the schema level.
+   #. When the feature is enabled:
+
+      #. A value must not be changed until the review is accepted.
+      #. *Aimaas* must warn about pending changes/reviews when an entity is being edited.
+      #. It should be possible to prevent the submission of change for a value, for which another 
+         pending review exists.
+
+#. ``create``, ``update`` and ``delete`` operations should be encapsulated using database
+   transactions and
+   `locks <https://www.postgresql.org/docs/12/explicit-locking.html#ADVISORY-LOCKS>`_.
 
 Server - Client
 ===============
@@ -82,6 +104,7 @@ access to data for other systems as well as humans.
 Requirements
 ^^^^^^^^^^^^
 
+#. The backend should connect to a PostgreSQL database.
 #. The backend must be written in Python.
 #. The backend should be implemented with a major framework (e.g. Django, Fast API, Flask).
 #. The backend must provide an API (CRUD).
