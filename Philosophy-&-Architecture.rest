@@ -9,7 +9,7 @@ Philosophy
 Are you familiar with `PIM <https://en.wikipedia.org/wiki/Product_information_management>`_ systems
 for eCommerce? They are central hubs for product information and related media. They can be the
 primary authority for this information or an intermediary between systems providing the data (e.g. a
-company's internal system) and system consuming the data (e.g. a webshop on the internet).
+company's internal system) and systems consuming the data (e.g. a web-shop on the internet).
 
 With *aimaas* we want pick up this solution and transform it into an abstract and general-purpose
 solution. With such an abstract foundation we want to cover as many simple use cases as possible so
@@ -18,6 +18,19 @@ that we only need to create additional modules for highly specialized use cases.
 *aimaas* wants to allow users to define their own object types with different attributes and value
 types such that every change is traceable and reviewable. In addition we want it to make easy to
 access *aimaas* via an API.
+
+The gap to fill
+===============
+
+There are already several tools out there serving very similar purposes. The closest candidate is
+`PostgREST <https://postgrest.org>`_. It would fulfill all our needs for the use cases described
+below with a few exceptions/caveats:
+
+* It does not allow the desired tracking of changes and review process out of the box.
+* Instead of imposing a schema on a EAV data model one can just define the desired data model, but
+  to do so would require permissions on the DB and knowledge of SQL.
+
+Instead we would like to provide an easy to use (and intuitive) application to users.
 
 ************
 Architecture
@@ -128,6 +141,17 @@ Requirements
    product LCM dates and a graph of module dependencies).
 #. The frontend should be designed with the `SUSE Product Brand <https://suse.eosdesignsystem.com/>`_.
 
+Environment
+-----------
+
+The application should be written with container-technology in mind.
+
+Requirements
+^^^^^^^^^^^^
+
+#. The application can be built as container image or Python package.
+#. The application should be configurable via environment variables.
+
 *********
 Use Cases
 *********
@@ -153,3 +177,17 @@ with module Z) is also very important:
    :alt: Example: Product module relations
    :width: 40%
    :align: center
+
+**********************
+Minimal viable product
+**********************
+
+The above requirements describe the abstract, feature-complete core application. The minimal viable
+product must contain the following features:
+
+* Create schema with attribute definitions.
+* Create, list, update entities and attributes.
+* Authentication of users (no groups, permissions).
+
+The minimal viable product must allow to create the schemas and entities for the use cases described
+above.
