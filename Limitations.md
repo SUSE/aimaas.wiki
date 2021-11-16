@@ -22,4 +22,14 @@ Therefore, we will not allow this. However, users will be able to work around th
 
 Attribute definitions allow setting a `unique` flag to enforce that the values of an attribute are unique for a schema. For multi-valued attributed, such a constraint is difficult to implement and does not make much sense.
 
-Therefore, the `unique` constraint will only apply to single-value attributes.
+Therefore, the `unique` constraint will only apply to single-value attributes. However, values in a multi-valued attribute are prevented from  being duplicated.
+
+# Change Requests
+
+## One exclusive request per entity/attribute
+
+In the architecture specification it said:
+
+> It should be possible to prevent the submission of change for a value, for which another pending review exists.
+
+After careful deliberation this limitation might be counter-intuitive for users. Therefore, it was decided to drop this limitation.
