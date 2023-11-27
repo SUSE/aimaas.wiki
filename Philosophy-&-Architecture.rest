@@ -77,8 +77,7 @@ Requirements
 
       #. A value must not be changed until the review is accepted.
       #. *Aimaas* must warn about pending changes/reviews when an entity is being edited.
-      #. It should be possible to prevent the submission of change for a value, for which another 
-         pending review exists.
+
 
 #. ``create``, ``update`` and ``delete`` operations should be encapsulated using database
    transactions and
