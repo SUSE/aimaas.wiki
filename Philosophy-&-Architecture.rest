@@ -48,7 +48,7 @@ The ``Value`` table in the diagram represents a set of tables; one for each data
 integers, floats, foreign key, ...)
 
 In a typical CRUD approach the ``update`` operation writes changes directly to the target database
-table and field. In *aimaas* we want to be able to deviate from thus approach and review changed
+table and field. In *aimaas* we want to be able to deviate from this approach and review changed
 data before it is actually written to its destination:
 
 .. image:: http://www.plantuml.com/plantuml/svg/xLInZXCn4Etz5QCh8uXqAQz05r4WEdG86cXcrvCzWsCVzZW7VyzeueGT9H9i1GLRt8rUdZtlpRpT-yfOkEsZUmoUO9Sp3_cxSpXoBd3peLA1snl02atAMuDlplZ6KUB0Fs3xxgtpo3XW9NZzY6cY-WluYB6HSrF9xGaUw13e6NQ4t0g13nM7IDw1F9zUlkhzG1xf6Gx8D8Eq0c59mpjutuPzO1XxFtD620h8V-6VDCaPyK6GH04obp0quHvKtuojWa_Sa82nJCJ0ejJmLCuTRCUlAJ-BYUdugoSZeqFMZQBhzTePunjZOWPfTJR-GDyQLORZzAyRjrRU45kQuWff9LIhrR2iuuq886ubmMebWrojT81_Q5qpuvrJwrSJGUdV2yJ_HUVebovwYVKhthVZI4yCkOY8BpJoadMMOwGArHPP9PZ3dQrWhyzjXGoOF4p4DjylFgUm0rHLvArZUoL6xkgx44KlTtMEtcok-d9SxE4toREJ_liPmiZzhRRpMl0XeLZfT4VH_VSx5cIKab_qKRgNFsqVVm80
